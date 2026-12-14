@@ -10,7 +10,7 @@ plugins {
 
 // ---- AdMob IDs -------------------------------------------------------------
 // Debug builds always use Google's official TEST ids.
-// For release, create `admob.properties` in the project root (not committed) with:
+// Release builds use the production ids below; `admob.properties` (optional) overrides them:
 //   ADMOB_APP_ID=ca-app-pub-xxxxxxxxxxxxxxxx~yyyyyyyyyy
 //   ADMOB_BANNER_ID=ca-app-pub-xxxxxxxxxxxxxxxx/zzzzzzzzzz
 //   ADMOB_INTERSTITIAL_ID=ca-app-pub-xxxxxxxxxxxxxxxx/wwwwwwwwww
@@ -21,6 +21,10 @@ val admob = Properties().apply {
 val testAppId = "ca-app-pub-3940256099942544~3347511713"
 val testBannerId = "ca-app-pub-3940256099942544/9214589741"
 val testInterstitialId = "ca-app-pub-3940256099942544/1033173712"
+// Production AdMob ids (account pub-8233063128201985, app "RekodAuto").
+val prodAppId = "ca-app-pub-8233063128201985~8693044394"
+val prodBannerId = "ca-app-pub-8233063128201985/9622836891"
+val prodInterstitialId = "ca-app-pub-8233063128201985/2350997324"
 
 // ---- Release signing ---------------------------------------------------------
 // Create `keystore.properties` in the project root (not committed) with
@@ -65,9 +69,9 @@ android {
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
             if (keystore.isNotEmpty()) signingConfig = signingConfigs.getByName("release")
-            manifestPlaceholders["admobAppId"] = admob.getProperty("ADMOB_APP_ID", testAppId)
-            buildConfigField("String", "ADMOB_BANNER_ID", "\"${admob.getProperty("ADMOB_BANNER_ID", testBannerId)}\"")
-            buildConfigField("String", "ADMOB_INTERSTITIAL_ID", "\"${admob.getProperty("ADMOB_INTERSTITIAL_ID", testInterstitialId)}\"")
+            manifestPlaceholders["admobAppId"] = admob.getProperty("ADMOB_APP_ID", prodAppId)
+            buildConfigField("String", "ADMOB_BANNER_ID", "\"${admob.getProperty("ADMOB_BANNER_ID", prodBannerId)}\"")
+            buildConfigField("String", "ADMOB_INTERSTITIAL_ID", "\"${admob.getProperty("ADMOB_INTERSTITIAL_ID", prodInterstitialId)}\"")
         }
     }
 
