@@ -42,9 +42,9 @@ data class ProProduct(
  * Google Play Billing wrapper.
  *
  * Create these products in Play Console → Monetize:
- *  - Subscription  id [SUB_MONTHLY]  (base plan e.g. monthly, RM4.90)
- *  - Subscription  id [SUB_YEARLY]   (base plan yearly, RM39.90)
- *  - One-time      id [LIFETIME]     (RM79.90)
+ *  - Subscription  id [SUB_MONTHLY]  (base plan "monthly", RM2.45)
+ *  - Subscription  id [SUB_YEARLY]   (base plan "yearly", RM19.95)
+ *  - One-time      id [LIFETIME]     (purchase option "lifetime", RM39.95)
  */
 @Singleton
 class BillingManager @Inject constructor(

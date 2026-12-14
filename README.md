@@ -33,11 +33,11 @@ Kotlin · Jetpack Compose (Material 3) · Room · Hilt · WorkManager · DataSto
 
 Products to create in **Play Console → Monetize**:
 
-| Product ID | Type | Suggested price |
+| Product ID | Type | Price (Malaysia) |
 |---|---|---|
-| `rekodauto_pro_monthly` | Subscription (monthly base plan) | RM 4.90 |
-| `rekodauto_pro_yearly` | Subscription (yearly base plan) | RM 39.90 |
-| `rekodauto_pro_lifetime` | One-time product | RM 79.90 |
+| `rekodauto_pro_monthly` | Subscription (monthly base plan) | RM 2.45 |
+| `rekodauto_pro_yearly` | Subscription (yearly base plan) | RM 19.95 |
+| `rekodauto_pro_lifetime` | One-time product | RM 39.95 |
 
 Products only appear after the app is uploaded to a testing track (internal testing is enough) and the products are active.
 Debug builds also have a **"Simulate Pro"** switch (Settings and paywall) for testing without buying.
