@@ -88,7 +88,7 @@ import java.time.LocalDate
 import java.time.ZoneOffset
 import javax.inject.Inject
 
-data class RemindersUi(val vehicle: Vehicle? = null, val active: List<ReminderStatus> = emptyList(), val done: List<ReminderStatus> = emptyList())
+data class RemindersUi(val loaded: Boolean = false, val vehicle: Vehicle? = null, val active: List<ReminderStatus> = emptyList(), val done: List<ReminderStatus> = emptyList())
 
 @HiltViewModel
 class RemindersViewModel @Inject constructor(private val repo: GarageRepository) : ViewModel() {
@@ -96,7 +96,7 @@ class RemindersViewModel @Inject constructor(private val repo: GarageRepository)
     val ui = combine(vehicle, repo.remindersFor(vehicle)) { v, list ->
         val st = list.map { ReminderStatus.of(it, v?.currentOdometer ?: 0) }
         RemindersUi(
-            v,
+            true, v,
             st.filter { it.state != DueState.DONE }.sortedWith(compareBy({ it.state.ordinal }, { it.daysLeft ?: Long.MAX_VALUE })),
             st.filter { it.state == DueState.DONE },
         )
@@ -127,6 +127,7 @@ fun RemindersScreen(onLogService: (String) -> Unit, vm: RemindersViewModel = hil
             ) { Icon(Icons.Rounded.Add, "Add reminder") }
         },
     ) { pad ->
+        if (!ui.loaded) return@Scaffold
         LazyColumn(
             Modifier.fillMaxSize().padding(pad),
             contentPadding = PaddingValues(start = 20.dp, end = 20.dp, bottom = 96.dp),

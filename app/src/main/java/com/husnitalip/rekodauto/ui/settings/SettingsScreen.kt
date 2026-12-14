@@ -80,7 +80,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import javax.inject.Inject
 
-const val PRIVACY_URL = "https://husnitalip.github.io/rekodauto/privacy.html"
+const val PRIVACY_URL = "https://husnitalip.github.io/rekodauto/privacy-policy.html"
 
 @HiltViewModel
 class SettingsViewModel @Inject constructor(

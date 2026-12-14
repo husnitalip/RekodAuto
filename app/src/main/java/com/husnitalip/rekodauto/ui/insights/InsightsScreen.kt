@@ -64,6 +64,7 @@ import javax.inject.Inject
 data class MonthBar(val label: String, val value: Double)
 data class Share(val category: ServiceCategory, val value: Double)
 data class InsightsUi(
+    val loaded: Boolean = false,
     val isPro: Boolean = false,
     val hasData: Boolean = false,
     val total: Double = 0.0,
@@ -80,7 +81,7 @@ class InsightsViewModel @Inject constructor(repo: GarageRepository, billing: Bil
     private val vehicle = repo.currentVehicle
     val ui = combine(repo.recordsFor(vehicle), billing.isPro) { list, pro ->
         val recs = list.map { it.record }
-        if (recs.isEmpty()) return@combine InsightsUi(isPro = pro)
+        if (recs.isEmpty()) return@combine InsightsUi(loaded = true, isPro = pro)
         val total = recs.sumOf { it.totalCost }
         val odoSpan = (recs.maxOf { it.odometer } - recs.minOf { it.odometer }).takeIf { it > 500 }
         val dates = recs.map { it.date }.sorted()
@@ -95,7 +96,7 @@ class InsightsViewModel @Inject constructor(repo: GarageRepository, billing: Bil
             cats.map { it to r.totalCost / cats.size }
         }.groupBy({ it.first }, { it.second }).map { Share(it.key, it.value.sum()) }.sortedByDescending { it.value }
         InsightsUi(
-            isPro = pro, hasData = true, total = total,
+            loaded = true, isPro = pro, hasData = true, total = total,
             costPerKm = odoSpan?.let { total / it },
             avgPerService = total / recs.size,
             avgDaysBetween = if (dates.size > 1) (dates.last() - dates.first()) / (dates.size - 1) else null,
@@ -114,6 +115,7 @@ fun InsightsScreen(onPaywall: () -> Unit, vm: InsightsViewModel = hiltViewModel(
         topBar = { TopAppBar(title = { Row(verticalAlignment = Alignment.CenterVertically) { Text("Insights"); Spacer(Modifier.width(8.dp)); ProBadge() } }) },
         contentWindowInsets = WindowInsets(0),
     ) { pad ->
+        if (!ui.loaded) return@Scaffold
         if (!ui.hasData) {
             Box(Modifier.padding(pad)) {
                 EmptyState(Icons.Rounded.Insights, "No data yet", "Log a few services to see where your money goes.")

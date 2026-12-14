@@ -75,6 +75,10 @@ android {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
     }
+    testOptions {
+        unitTests.isIncludeAndroidResources = true
+        unitTests.all { it.systemProperty("roborazzi.test.record", "true"); if (file("/opt/robolectric").exists()) { it.systemProperty("robolectric.offline", "true"); it.systemProperty("robolectric.dependency.dir", "/opt/robolectric") }; it.maxHeapSize = "3g" }
+    }
     buildFeatures {
         compose = true
         buildConfig = true
@@ -127,4 +131,12 @@ dependencies {
     implementation(libs.coil.compose)
 
     testImplementation("junit:junit:4.13.2")
+    testImplementation("org.robolectric:robolectric:4.18.1")
+    testImplementation("io.github.takahirom.roborazzi:roborazzi:1.82.0")
+    testImplementation("io.github.takahirom.roborazzi:roborazzi-compose:1.82.0")
+    testImplementation(platform(libs.androidx.compose.bom))
+    testImplementation("androidx.compose.ui:ui-test-junit4")
+    debugImplementation("androidx.compose.ui:ui-test-manifest")
+    testImplementation("com.google.dagger:hilt-android-testing:2.57.2")
+    kspTest(libs.hilt.compiler)
 }

@@ -50,6 +50,7 @@ import javax.inject.Inject
 
 data class YearGroup(val year: Int, val total: Double, val records: List<RecordWithItems>)
 data class HistoryUi(
+    val loaded: Boolean = false,
     val hasVehicle: Boolean = true,
     val query: String = "",
     val filter: ServiceCategory? = null,
@@ -71,7 +72,7 @@ class HistoryViewModel @Inject constructor(repo: GarageRepository) : ViewModel()
                     .plus(r.items.map { it.name }).any { it.contains(q, ignoreCase = true) })
         }
         HistoryUi(
-            hasVehicle = v != null, query = q, filter = f,
+            loaded = true, hasVehicle = v != null, query = q, filter = f,
             available = all.flatMap { ServiceCategory.parse(it.record.categories) }.distinct().sortedBy { it.ordinal },
             groups = filtered.groupBy { LocalDate.ofEpochDay(it.record.date).year }
                 .map { (y, list) -> YearGroup(y, list.sumOf { it.record.totalCost }, list) }
@@ -94,6 +95,7 @@ fun HistoryScreen(onOpenRecord: (Long) -> Unit, onAddRecord: () -> Unit, vm: His
             }
         },
     ) { pad ->
+        if (!ui.loaded) return@Scaffold
         LazyColumn(
             Modifier.fillMaxSize().padding(pad),
             contentPadding = PaddingValues(start = 20.dp, end = 20.dp, bottom = 96.dp),
